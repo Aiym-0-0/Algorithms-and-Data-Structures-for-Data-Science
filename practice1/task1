@@ -1,0 +1,14 @@
+def count_positive(a):
+  count = 0
+  for b in a:
+    if b>0:
+      count+=1
+      
+  return count
+
+a=[-3, 5, 0, 7, -2, 4]
+c=[-1, -2, -3, -4]
+d=[]
+print(count_positive(a))
+print(count_positive(c))
+print(count_positive(d))
