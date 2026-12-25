@@ -1,0 +1,38 @@
+class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, value):
+        self._items.append(value)
+
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
+
+    def is_empty(self):
+        return len(self._items) == 0
+
+    def size(self):
+        return len(self._items)
+
+
+def balanced_parentheses(text):
+    stack = Stack()
+    for char in text:
+        if char == "(":
+            stack.push(char)
+        elif char == ")":
+            if stack.is_empty():
+                return False
+            stack.pop()
+    return stack.is_empty()
+
+tests = ["(a + b)", "((a + b)", "a + b)", "(()())", ")("]
+for t in tests:
+    print(t, "->", balanced_parentheses(t))

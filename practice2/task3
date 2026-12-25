@@ -1,0 +1,55 @@
+from collections import deque
+from timeit import repeat
+
+# --- 3.1.
+print("=== 3.1. Queue ===")
+queue = deque()
+queue.append("A")
+queue.append("B")
+queue.append("C")
+print("Queue after enqueues:", list(queue))
+served = queue.popleft()
+print("Served:", served)
+print("Queue after dequeue:", list(queue))
+
+# --- 3.2.
+print("\n=== 3.2. Deque ===")
+requests = deque(["B", "C"])
+requests.append("D")           
+requests.appendleft("URGENT")  
+print("Deque after adds:", list(requests))
+first = requests.popleft()
+last = requests.pop()
+print("Popped left:", first)
+print("Popped right:", last)
+print("Deque remaining:", list(requests))
+
+# --- 3.3. 
+print("\n=== 3.3. Performance (list vs deque) ===")
+
+def list_queue(n):
+    q = list(range(n))
+    while q:
+        q.pop(0)
+
+def deque_queue(n):
+    q = deque(range(n))
+    while q:
+        q.popleft()
+
+def measure(func, n):
+    return min(repeat(lambda: func(n), repeat=3, number=1))
+
+times_list = {}
+times_deque = {}
+
+for n in [1000, 2000, 4000]:
+    t_list = measure(list_queue, n)
+    t_deque = measure(deque_queue, n)
+    times_list[n] = t_list
+    times_deque[n] = t_deque
+    print(f"n={n}: list={t_list:.6f}s, deque={t_deque:.6f}s")
+
+print("\nDoubling ratio t(4000) / t(2000):")
+print(f"list:  {times_list[4000] / times_list[2000]:.2f}")
+print(f"deque: {times_deque[4000] / times_deque[2000]:.2f}")
